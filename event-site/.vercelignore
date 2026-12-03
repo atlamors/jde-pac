@@ -1,0 +1,12 @@
+# Upload only application source. Content is supplied through Vercel configuration.
+*
+!app
+!app/**
+!components
+!components/**
+!lib
+!lib/**
+!public
+!public/**
+!package.json
+!package-lock.json

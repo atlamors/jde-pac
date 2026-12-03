@@ -1,0 +1,26 @@
+# Public repository: publish only the website source and deployment configuration.
+/*
+!/.gitignore
+!/.vercelignore
+!/README.md
+!/event-site/
+
+/event-site/*
+!/event-site/.gitignore
+!/event-site/.vercelignore
+!/event-site/package.json
+!/event-site/package-lock.json
+!/event-site/app/
+!/event-site/components/
+!/event-site/lib/
+!/event-site/public/
+
+# Credentials, generated outputs and local records never belong in source control.
+**/.env*
+**/.vercel/
+**/node_modules/
+**/.next/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
