@@ -1,13 +1,10 @@
 # Vercel CLI uploads start at the repository root, with event-site as Root Directory.
-*
-!event-site
-!event-site/app
-!event-site/app/**
-!event-site/components
-!event-site/components/**
-!event-site/lib
-!event-site/lib/**
-!event-site/public
-!event-site/public/**
-!event-site/package.json
-!event-site/package-lock.json
+/*
+!/event-site
+/event-site/*
+!/event-site/app
+!/event-site/components
+!/event-site/lib
+!/event-site/public
+!/event-site/package.json
+!/event-site/package-lock.json

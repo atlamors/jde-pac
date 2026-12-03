@@ -7,7 +7,6 @@
 
 /event-site/*
 !/event-site/.gitignore
-!/event-site/.vercelignore
 !/event-site/package.json
 !/event-site/package-lock.json
 !/event-site/app/
