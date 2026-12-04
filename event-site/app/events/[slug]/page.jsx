@@ -1,20 +1,18 @@
 import { notFound } from 'next/navigation';
 import { getPublicContent } from '../../../lib/public-content.mjs';
 import { EventHeader, ActivityList, PlanYourVisit } from '../../../components/event-guide';
+import ContentUnavailable from '../../../components/content-unavailable';
 
-export function generateStaticParams() {
-  return [{ slug: getPublicContent().visitor.slug }];
-}
-
-export const dynamicParams = false;
+export const dynamic='force-dynamic';
 
 export async function generateMetadata() {
-  return { title: getPublicContent().visitor.event.title + ' · JDE PAC' };
+  try{return { title: (await getPublicContent()).visitor.event.title + ' · JDE PAC' };}catch{return {title:'Event information · JDE PAC'};}
 }
 
 export default async function EventPage({ params }) {
   const { slug } = await params;
-  const document = getPublicContent().visitor;
+  let content;try{content=await getPublicContent();}catch{return <ContentUnavailable/>;}
+  const document = content.visitor;
   if (slug !== document.slug || document.audience !== 'visitors') notFound();
   return <>
     <a className="skip" href="#program">Skip to activities</a>

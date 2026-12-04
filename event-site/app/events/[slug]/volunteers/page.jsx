@@ -1,13 +1,14 @@
 import { notFound } from 'next/navigation';
 import { getPublicContent } from '../../../../lib/public-content.mjs';
 import { hours } from '../../../../components/event-guide';
+import ContentUnavailable from '../../../../components/content-unavailable';
 
-export const dynamicParams = false;
-export function generateStaticParams() { return [{slug: getPublicContent().visitor.slug}]; }
-export function generateMetadata() { return {title: getPublicContent().volunteers.title + ' · JDE PAC'}; }
+export const dynamic='force-dynamic';
+export async function generateMetadata() { try{return {title: (await getPublicContent()).volunteers.title + ' · JDE PAC'};}catch{return {title:'Volunteer information · JDE PAC'};} }
 
 export default async function VolunteersPage({params}) {
-  const {visitor, volunteers: document} = getPublicContent();
+  let content;try{content=await getPublicContent();}catch{return <ContentUnavailable/>;}
+  const {visitor, volunteers: document} = content;
   if ((await params).slug !== visitor.slug) notFound();
   const {event, volunteering, eventLink} = document;
   const date = new Intl.DateTimeFormat('en-CA', {weekday:'long', month:'long', day:'numeric', timeZone:event.timeZone}).format(new Date(event.schedule.start));
@@ -20,7 +21,8 @@ export default async function VolunteersPage({params}) {
     <main className="guide wrap">
       <section id="roles" aria-labelledby="roles-title">
         <div className="section-title"><h2 id="roles-title">Ways to help</h2><span>{volunteering.openPlaces} places</span></div>
-        <ul className="program">{volunteering.opportunities.map(role => <li className="activity" key={role.role}>
+        {!volunteering.openPlaces&&<p>All volunteer places are filled for now. Thank you for your interest.</p>}
+        <ul className="program">{volunteering.opportunities.map(role => <li className="activity" key={role.role+role.schedule.start}>
           <div className="row-head"><h3>{role.role}</h3><span className="time">{hours(role.schedule, event.timeZone)}</span></div>
           <p className="meta">{role.places} {role.places === 1 ? 'place' : 'places'} available</p><p className="detail">{role.description}</p>
         </li>)}</ul>

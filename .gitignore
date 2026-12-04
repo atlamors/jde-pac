@@ -12,6 +12,7 @@
 !/event-site/app/
 !/event-site/components/
 !/event-site/lib/
+!/event-site/test/
 !/event-site/public/
 
 # Credentials, generated outputs and local records never belong in source control.
